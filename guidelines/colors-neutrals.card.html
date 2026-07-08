@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x150" subtitle="Warm off-white base — canvas, app, surfaces" name="Neutrals" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--cb-font-sans); background: var(--cb-surface); color: var(--cb-text); }
+  .row { display: flex; gap: 0; padding: 20px; }
+  .sw { flex: 1; }
+  .chip { height: 64px; border-radius: var(--cb-radius-xs); border: 1px solid var(--cb-border); }
+  .name { font-size: 12px; margin-top: 8px; font-weight: var(--cb-weight-medium); }
+  .hex { font-family: var(--cb-font-mono); font-size: 11px; color: var(--cb-muted); margin-top: 2px; }
+  .sw + .sw { margin-left: 12px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#F0EEE9"></div><div class="name">Canvas</div><div class="hex">#F0EEE9</div></div>
+    <div class="sw"><div class="chip" style="background:#FAFAF8"></div><div class="name">App bg</div><div class="hex">#FAFAF8</div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="name">Surface</div><div class="hex">#FFFFFF</div></div>
+    <div class="sw"><div class="chip" style="background:#F4F1EA"></div><div class="name">Sunken</div><div class="hex">#F4F1EA</div></div>
+    <div class="sw"><div class="chip" style="background:#F6F4EE"></div><div class="name">Hover</div><div class="hex">#F6F4EE</div></div>
+  </div>
+</body>
+</html>

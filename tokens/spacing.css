@@ -1,0 +1,38 @@
+/* Crew of Builders — Spacing, radii, borders, shadows
+ * Tight, even rhythm; small radii; hairline borders; restrained shadows. */
+:root {
+  /* ── Spacing scale (px) ─────────────────────────────────── */
+  --cb-space-1:  4px;
+  --cb-space-2:  6px;
+  --cb-space-3:  8px;
+  --cb-space-4:  10px;
+  --cb-space-5:  12px;
+  --cb-space-6:  16px;
+  --cb-space-7:  20px;
+  --cb-space-8:  24px;
+  --cb-space-9:  28px;
+  --cb-space-10: 32px;
+  --cb-space-12: 40px;
+  --cb-space-14: 48px;
+
+  /* ── Radii (small, crisp) ───────────────────────────────── */
+  --cb-radius-xs:  3px; /* tags, inputs, buttons */
+  --cb-radius-sm:  4px; /* cards, popovers */
+  --cb-radius-md:  6px; /* modals */
+  --cb-radius-pill:999px;
+
+  /* ── Borders ────────────────────────────────────────────── */
+  --cb-border-width: 1px;
+
+  /* ── Shadows (used sparingly — popovers + modals only) ──── */
+  --cb-shadow-popover: 0 8px 28px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.02);
+  --cb-shadow-modal:   0 24px 60px rgba(0,0,0,0.18);
+
+  /* ── Focus ──────────────────────────────────────────────── */
+  --cb-focus-ring: 0 0 0 3px rgba(217,119,6,0.18);
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --cb-sidebar-w:    232px;
+  --cb-content-max:  720px; /* form / reading column */
+  --cb-touch-min:    44px;  /* minimum touch target */
+}

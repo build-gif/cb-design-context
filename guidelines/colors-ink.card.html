@@ -1,0 +1,25 @@
+<!-- @dsCard group="Colors" viewport="700x150" subtitle="Near-black ink + warm greys for hierarchy" name="Ink & Lines" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--cb-font-sans); background: var(--cb-surface); color: var(--cb-text); }
+  .row { display: flex; gap: 12px; padding: 20px; }
+  .sw { flex: 1; }
+  .chip { height: 64px; border-radius: var(--cb-radius-xs); border: 1px solid var(--cb-border); }
+  .name { font-size: 12px; margin-top: 8px; font-weight: var(--cb-weight-medium); }
+  .hex { font-family: var(--cb-font-mono); font-size: 11px; color: var(--cb-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#1A1A18"></div><div class="name">Text</div><div class="hex">#1A1A18</div></div>
+    <div class="sw"><div class="chip" style="background:#6B6B65"></div><div class="name">Muted</div><div class="hex">#6B6B65</div></div>
+    <div class="sw"><div class="chip" style="background:#A8A8A0"></div><div class="name">Subtle</div><div class="hex">#A8A8A0</div></div>
+    <div class="sw"><div class="chip" style="background:#D6D6CF"></div><div class="name">Border strong</div><div class="hex">#D6D6CF</div></div>
+    <div class="sw"><div class="chip" style="background:#E5E5E0"></div><div class="name">Border</div><div class="hex">#E5E5E0</div></div>
+  </div>
+</body>
+</html>

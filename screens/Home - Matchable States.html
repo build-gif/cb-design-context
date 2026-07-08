@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Home — matchable vs not-matchable</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="design_doc_mode" content="canvas" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cb-bg: #FAFAF8; --cb-surface: #FFFFFF; --cb-surface-sunken: #F4F1EA;
+    --cb-text: #1A1A18; --cb-muted: #6B6B65; --cb-subtle: #A8A8A0;
+    --cb-border: #E5E5E0; --cb-border-strong: #D6D6CF; --cb-accent: #D97706;
+    --cb-tag-bg: #F1E9D8; --cb-tag-fg-strong: #8A5A12; --cb-success: #15803D;
+    --cb-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--cb-text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: 'cv11','ss01','ss03'; }
+  .frame-wrap { position: absolute; }
+  .cap { margin-bottom: 14px; max-width: 520px; }
+  .cap .k { font-family: var(--cb-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cb-subtle); }
+  .cap .h { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 4px 0 6px; }
+  .cap .d { font-size: 13.5px; color: var(--cb-muted); line-height: 1.55; }
+  .cap .d b { color: var(--cb-text); font-weight: 600; }
+  .device { width: 1060px; border: 1px solid var(--cb-border); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04); display: flex; background: var(--cb-bg); }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const CLOSE = new Date('2026-07-17T23:59:00-03:00');
+function useDaysToClose() {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 30000); return () => clearInterval(id); }, []);
+  return Math.max(0, Math.floor((CLOSE - now) / 86400000));
+}
+const USER = { name: 'Mikael Carvalho', handle: '@mikael-carvalho' };
+
+const btnDark = { padding: '10px 20px', border: 'none', borderRadius: 8, background: 'var(--cb-text)', color: 'var(--cb-bg)', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' };
+const linkAction = { fontSize: 13.5, fontWeight: 600, color: 'var(--cb-text)', cursor: 'pointer', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 5 };
+const secLabel = { fontFamily: 'var(--cb-mono)', fontSize: 11.5, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--cb-subtle)' };
+const secLink = { fontSize: 13, fontWeight: 500, color: 'var(--cb-muted)', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--cb-border-strong)', cursor: 'pointer' };
+
+function Avatar({ name, color, size = 44 }) {
+  return <span style={{ width: size, height: size, borderRadius: '50%', background: color || '#6D5BD0', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.34, fontWeight: 600, flex: '0 0 auto' }}>{name[0]}</span>;
+}
+function SecHead({ label, link, style }) {
+  return <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', margin: '0 0 10px', ...style }}><span style={secLabel}>{label}</span>{link && <span style={secLink}>{link}</span>}</div>;
+}
+function Chevron() { return <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="var(--cb-subtle)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4 L10 8 L6 12" /></svg>; }
+function EyebrowLabel({ children, hot }) {
+  return (
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 7 }}>
+      {hot && <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--cb-accent)' }} />}
+      <span style={{ fontFamily: 'var(--cb-mono)', fontSize: 10.5, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: hot ? 'var(--cb-accent)' : 'var(--cb-subtle)' }}>{children}</span>
+    </div>
+  );
+}
+
+const NAV = [{ id: 'home', label: 'Home' }, { id: 'builders', label: 'Builders' }, { id: 'events', label: 'Events' }, { id: 'library', label: 'Library' }, { id: 'demo', label: 'Demo Day' }];
+function NavIcon({ id }) {
+  const p = { width: 19, height: 19, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  if (id === 'home') return <svg {...p}><path d="M4 10.5 L12 3 L20 10.5 V20 a1 1 0 0 1-1 1 H5 a1 1 0 0 1-1-1 Z" /><path d="M9.5 21 v-4.2 a2.5 2.5 0 0 1 5 0 V21" /></svg>;
+  if (id === 'builders') return <svg {...p}><circle cx="8.5" cy="8" r="2.6" /><circle cx="15.5" cy="8" r="2.6" /><path d="M3 18.5 c0-3 2.2-4.6 5.5-4.6 c1.3 0 2.5 .25 3.5 .8" /><path d="M12.5 18.5 c1-2.7 3-4 5-4 c1.6 0 3 .8 3.5 2.2" /></svg>;
+  if (id === 'events') return <svg {...p}><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 9 h18" /><path d="M8 2.5 v4" /><path d="M16 2.5 v4" /></svg>;
+  if (id === 'library') return <svg {...p}><rect x="6" y="3" width="12" height="18" rx="1.6" /><path d="M6.6 17.5 H17.4" /></svg>;
+  if (id === 'demo') return <svg {...p}><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><path d="M12 3.2 V20.8" /></svg>;
+  return null;
+}
+function Sidebar() {
+  return (
+    <aside style={{ width: 236, flex: '0 0 auto', borderRight: '1px solid var(--cb-border)', padding: '22px 16px', display: 'flex', flexDirection: 'column', background: 'var(--cb-bg)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '4px 8px 0', marginBottom: 26 }}>
+        <span style={{ width: 26, height: 26, borderRadius: 6, background: 'var(--cb-surface)', border: '1px solid var(--cb-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <img src="assets/crew-logo-black.png" alt="" style={{ width: 30, height: 30 }} />
+        </span>
+        <span style={{ fontSize: 15, fontWeight: 500, letterSpacing: '-0.012em' }}>Crew of Builders</span>
+      </div>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        {NAV.map(n => {
+          const on = n.id === 'home';
+          return <div key={n.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '9px 10px', borderRadius: 7, color: on ? 'var(--cb-text)' : 'var(--cb-muted)', background: on ? 'var(--cb-surface-sunken)' : 'transparent', fontWeight: on ? 500 : 400, fontSize: 14.5, cursor: 'pointer' }}><NavIcon id={n.id} /><span>{n.label}</span></div>;
+        })}
+      </nav>
+      <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+        <div style={{ borderTop: '1px solid var(--cb-border)', paddingTop: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '6px 8px', border: '1px solid var(--cb-border)', borderRadius: 10, background: 'var(--cb-surface)' }}>
+            <img src="assets/member-01.png" alt="" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover' }} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 14, fontWeight: 500 }}>{USER.name}</div>
+              <div style={{ fontFamily: 'var(--cb-mono)', fontSize: 12, color: 'var(--cb-muted)' }}>{USER.handle}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// ── shared queue rows ──
+function DemoDayRow({ hero, first }) {
+  const d = useDaysToClose();
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 18, padding: '20px 24px', background: hero ? 'rgba(217,119,6,0.045)' : 'transparent', borderTop: first ? 'none' : '1px solid var(--cb-border)' }}>
+      <div style={{ width: 58, height: 58, borderRadius: 12, background: 'var(--cb-tag-bg)', color: 'var(--cb-tag-fg-strong)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
+        <span style={{ fontFamily: 'var(--cb-mono)', fontSize: 22, fontWeight: 600, lineHeight: 1 }}>{d}</span>
+        <span style={{ fontFamily: 'var(--cb-mono)', fontSize: 8, letterSpacing: '0.12em', marginTop: 3 }}>DAYS</span>
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <EyebrowLabel hot>Demo Day · applications closing</EyebrowLabel>
+        <div style={{ fontSize: 16.5, fontWeight: 600, letterSpacing: '-0.012em' }}>Pitch to a curated room of investors</div>
+        <div style={{ fontSize: 13, color: 'var(--cb-muted)', marginTop: 3, lineHeight: 1.45 }}>Fits your raise. Apply with your deck for the 29 Jul session.</div>
+      </div>
+      <span style={linkAction}>View details <Chevron /></span>
+    </div>
+  );
+}
+function IntroRow({ first }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '18px 24px', borderTop: first ? 'none' : '1px solid var(--cb-border)' }}>
+      <Avatar name="Rafa Caetano" color="#3B7A57" size={44} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <EyebrowLabel>Intro · Climate match</EyebrowLabel>
+        <div style={{ fontSize: 15.5, fontWeight: 600, letterSpacing: '-0.01em' }}>Meet Rafa Caetano — Enerzon</div>
+        <div style={{ fontSize: 13, color: 'var(--cb-muted)', marginTop: 3, lineHeight: 1.45 }}>Building in Climate at pre-seed, like you. You both attended the last WEPOD.</div>
+      </div>
+      <span style={linkAction}>View profile <Chevron /></span>
+    </div>
+  );
+}
+
+// ── MATCHABILITY (not-matchable state) ──
+const NEEDED = [
+  { label: 'Your sector', done: false },
+  { label: 'What you\u2019re looking for', done: false },
+];
+function MatchRing({ done, total }) {
+  const r = 24, c = 2 * Math.PI * r;
+  return (
+    <div style={{ position: 'relative', width: 58, height: 58, flex: '0 0 auto' }}>
+      <svg width="58" height="58" viewBox="0 0 58 58">
+        <circle cx="29" cy="29" r={r} fill="none" stroke="var(--cb-border)" strokeWidth="4" />
+        <circle cx="29" cy="29" r={r} fill="none" stroke="var(--cb-accent)" strokeWidth="4" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - done / total)} transform="rotate(-90 29 29)" />
+      </svg>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--cb-mono)', fontSize: 13, fontWeight: 600 }}>{done}/{total}</div>
+    </div>
+  );
+}
+function MatchabilityRow() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 18, padding: '22px 24px', background: 'rgba(217,119,6,0.045)', borderBottom: '1px solid var(--cb-border)' }}>
+      <MatchRing done={2} total={4} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 16.5, fontWeight: 600, letterSpacing: '-0.012em' }}>See who's relevant to you</div>
+        <div style={{ fontSize: 13.5, color: 'var(--cb-muted)', marginTop: 4, lineHeight: 1.45 }}>Add your <b style={{ color: 'var(--cb-text)' }}>sector</b> and <b style={{ color: 'var(--cb-text)' }}>what you're looking for</b> — that's how we find the right people for you.</div>
+      </div>
+      <button style={btnDark}>Complete profile →</button>
+    </div>
+  );
+}
+
+// ── locked builders (not-matchable) ──
+function LockIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cb-muted)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+      <path d="M8 10.5 V7.5 a4 4 0 0 1 8 0 V10.5" />
+    </svg>
+  );
+}
+function LockedBuilders() {
+  return (
+    <div style={{ position: 'relative', border: '1px dashed var(--cb-border-strong)', borderRadius: 12, background: 'var(--cb-surface)', overflow: 'hidden' }}>
+      <div style={{ filter: 'blur(3.5px)', opacity: 0.45, pointerEvents: 'none', padding: '18px 22px' }}>
+        {[0, 1].map(i => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 0', borderTop: i ? '1px solid var(--cb-border)' : 'none' }}>
+            <span style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--cb-surface-sunken)' }} />
+            <div style={{ flex: 1 }}>
+              <div style={{ height: 11, width: '38%', background: 'var(--cb-surface-sunken)', borderRadius: 3 }} />
+              <div style={{ height: 9, width: '52%', background: 'var(--cb-surface-sunken)', borderRadius: 3, marginTop: 9 }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 9, background: 'rgba(255,255,255,0.55)', padding: '0 24px' }}>
+        <LockIcon />
+        <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: '-0.005em', maxWidth: 380 }}>Builders relevant to you show up here</div>
+        <div style={{ fontSize: 13, color: 'var(--cb-muted)', maxWidth: 380, lineHeight: 1.5 }}>Add your sector and what you're looking for, and we'll fill this in.</div>
+      </div>
+    </div>
+  );
+}
+
+// ── builders (matchable) ──
+const BUILDERS = [
+  { name: 'Igor Coutinho', color: '#6D5BD0', reason: 'Raising pre-seed, like you', tag: 'Primeasset AI' },
+  { name: 'Guido Piazzi', color: '#B4791F', reason: 'Shared interest · Education', tag: 'Building' },
+];
+function BuilderRow({ b, first }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 4px', borderTop: first ? 'none' : '1px solid var(--cb-border)' }}>
+      <Avatar name={b.name} color={b.color} size={40} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+          <span style={{ fontSize: 14.5, fontWeight: 600 }}>{b.name}</span>
+          {b.tag && <span style={{ fontSize: 11, padding: '2px 7px', borderRadius: 4, background: 'var(--cb-tag-bg)', color: 'var(--cb-tag-fg-strong)' }}>{b.tag}</span>}
+        </div>
+        <div style={{ fontSize: 12.5, color: 'var(--cb-muted)', marginTop: 2, display: 'flex', alignItems: 'center', gap: 6 }}><span style={{ width: 4, height: 4, borderRadius: '50%', background: 'var(--cb-accent)' }} />{b.reason}</div>
+      </div>
+      <span style={linkAction}>View profile <Chevron /></span>
+    </div>
+  );
+}
+
+// ── events (both states) ──
+const EVENTS = [
+  { rel: 'Tomorrow', time: '08:00 BRT', dur: '1h', title: 'Cristian Pinto · VC at daphni #WEPOD35', track: 'WE Heart Impact · Venture Builder' },
+  { rel: 'Thu, Jul 9', time: '08:08 BRT', dur: '1h', title: 'Crew meetup · #meetcrew', track: 'WE Heart Impact · Community' },
+];
+function EventRow({ e, first }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '15px 4px', borderTop: first ? 'none' : '1px solid var(--cb-border)' }}>
+      <div style={{ width: 96, flex: '0 0 auto' }}>
+        <div style={{ fontFamily: 'var(--cb-mono)', fontSize: 11, fontWeight: 600, color: 'var(--cb-accent)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{e.rel}</div>
+        <div style={{ fontFamily: 'var(--cb-mono)', fontSize: 14, fontWeight: 600, marginTop: 3 }}>{e.time}</div>
+        <div style={{ fontSize: 12, color: 'var(--cb-muted)', marginTop: 2 }}>{e.dur}</div>
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }}>{e.title}</div>
+        <div style={{ fontSize: 13, color: 'var(--cb-muted)', marginTop: 2 }}>{e.track}</div>
+      </div>
+      <span style={linkAction}>Sign up <Chevron /></span>
+    </div>
+  );
+}
+
+function HomeHeader() {
+  return (
+    <React.Fragment>
+      <div style={{ fontFamily: 'var(--cb-mono)', fontSize: 13, color: 'var(--cb-muted)', marginBottom: 6 }}>Monday, 6 Jul · good morning, Mikael</div>
+      <h1 style={{ margin: '0 0 24px', fontSize: 29, fontWeight: 600, letterSpacing: '-0.026em' }}>For you today</h1>
+    </React.Fragment>
+  );
+}
+function QueueCard({ children }) {
+  return <div style={{ border: '1px solid var(--cb-border-strong)', borderRadius: 14, background: 'var(--cb-surface)', overflow: 'hidden', marginBottom: 34 }}>{children}</div>;
+}
+
+// ── NOT MATCHABLE ──
+function HomeNotMatchable() {
+  return (
+    <div className="device">
+      <Sidebar />
+      <div style={{ flex: '1 1 auto', minWidth: 0 }}>
+        <div style={{ padding: '30px 44px 44px', maxWidth: 760 }}>
+          <HomeHeader />
+          <QueueCard>
+            <MatchabilityRow />
+            <DemoDayRow />
+          </QueueCard>
+
+          <div style={{ marginBottom: 30 }}>
+            <SecHead label="Builders relevant to you" />
+            <LockedBuilders />
+          </div>
+
+          <div>
+            <SecHead label="Upcoming" link="All events →" />
+            {EVENTS.map((e, i) => <EventRow key={e.title} e={e} first={i === 0} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── MATCHABLE ──
+function HomeMatchable() {
+  return (
+    <div className="device">
+      <Sidebar />
+      <div style={{ flex: '1 1 auto', minWidth: 0 }}>
+        <div style={{ padding: '30px 44px 44px', maxWidth: 760 }}>
+          <HomeHeader />
+          <QueueCard>
+            <DemoDayRow hero first />
+            <IntroRow />
+          </QueueCard>
+
+          <div style={{ marginBottom: 30 }}>
+            <SecHead label="Builders relevant to you" link="See all →" />
+            {BUILDERS.map((b, i) => <BuilderRow key={b.name} b={b} first={i === 0} />)}
+          </div>
+
+          <div>
+            <SecHead label="Upcoming" link="All events →" />
+            {EVENTS.map((e, i) => <EventRow key={e.title} e={e} first={i === 0} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <React.Fragment>
+      <div className="frame-wrap" style={{ left: 80, top: 70 }}>
+        <div className="cap">
+          <div className="k">State 1 · Not matchable</div>
+          <div className="h">Focus: builders relevant to you</div>
+          <div className="d">No real matches exist yet, so the queue leads with a plain, single-line prompt — <b>See who's relevant to you</b> — with a dark CTA (self-serve activation). The builders section is <b>locked</b> with the reason, not faked. Demo Day &amp; events don't need this, so they stay.</div>
+        </div>
+        <HomeNotMatchable />
+      </div>
+      <div className="frame-wrap" style={{ left: 1260, top: 70 }}>
+        <div className="cap">
+          <div className="k">State 2 · Matchable</div>
+          <div className="h">Builders unlocked</div>
+          <div className="d">Once sector + what-you're-looking-for are filled, the prompt disappears, <b>Demo Day leads</b> the queue, the intro appears, and <b>Builders relevant to you</b> populates with real, act-able people.</div>
+        </div>
+        <HomeMatchable />
+      </div>
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

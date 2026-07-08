@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" viewport="700x170" subtitle="Tan tags + desaturated sector tints" name="Tags & Sector Tints" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--cb-font-sans); background: var(--cb-surface); color: var(--cb-text); padding: 20px; }
+  .lbl { font-family: var(--cb-font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--cb-subtle); margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag { background: var(--cb-tag-bg); color: var(--cb-tag-fg); padding: 3px 9px; border-radius: var(--cb-radius-xs); font-size: 12.5px; }
+  .sector { color: var(--cb-tint-fg); padding: 2px 8px; border-radius: var(--cb-radius-xs); font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="lbl">Tags — can help / looking for / open to</div>
+  <div class="tags">
+    <span class="tag">Fundraising</span>
+    <span class="tag">GTM</span>
+    <span class="tag">Open finance</span>
+    <span class="tag" style="color:var(--cb-tag-fg-strong);font-weight:500">Building</span>
+  </div>
+  <div class="lbl">Sector tints</div>
+  <div class="tags">
+    <span class="sector" style="background:var(--cb-tint-climate)">Climate</span>
+    <span class="sector" style="background:var(--cb-tint-fintech)">Fintech</span>
+    <span class="sector" style="background:var(--cb-tint-logistics)">Logistics</span>
+    <span class="sector" style="background:var(--cb-tint-health)">Health</span>
+    <span class="sector" style="background:var(--cb-tint-industrial)">Industrial</span>
+    <span class="sector" style="background:var(--cb-tint-construction)">Construction</span>
+    <span class="sector" style="background:var(--cb-tint-agtech)">AgTech</span>
+    <span class="sector" style="background:var(--cb-tint-food)">Food</span>
+    <span class="sector" style="background:var(--cb-tint-hr)">HR</span>
+  </div>
+</body>
+</html>

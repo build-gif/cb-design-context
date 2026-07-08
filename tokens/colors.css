@@ -1,0 +1,64 @@
+/* Crew of Builders — Color tokens
+ * Warm neutral base + near-black text + a single amber action accent.
+ * Extracted from the live app (admin + member surfaces share one palette). */
+:root {
+  /* ── Base neutrals (warm) ───────────────────────────────── */
+  --cb-canvas:        #F0EEE9; /* page backdrop behind the app frame */
+  --cb-bg:            #FAFAF8; /* app background */
+  --cb-surface:       #FFFFFF; /* cards, inputs, popovers */
+  --cb-surface-sunken:#F4F1EA; /* selected rows, subtle fills */
+  --cb-surface-hover: #F6F4EE; /* hover fill on list items */
+
+  /* ── Ink ────────────────────────────────────────────────── */
+  --cb-text:          #1A1A18; /* primary text, near-black */
+  --cb-muted:         #6B6B65; /* secondary text, helper copy */
+  --cb-subtle:        #A8A8A0; /* tertiary text, micro-labels, counts */
+
+  /* ── Lines ──────────────────────────────────────────────── */
+  --cb-border:        #E5E5E0; /* hairline dividers, card edges */
+  --cb-border-strong: #D6D6CF; /* input borders, stronger edges */
+
+  /* ── Accent (amber) — actions, required, scheduled ──────── */
+  --cb-accent:        #D97706;
+  --cb-accent-fg:     #FFFFFF;
+
+  /* ── Semantic status ────────────────────────────────────── */
+  --cb-danger:        #B45309; /* warnings / past-due (warm, not red) */
+  --cb-success:       #15803D; /* published / active */
+
+  /* ── Tag / chip system (warm tan) ───────────────────────── */
+  --cb-tag-bg:        #F1E9D8; /* default tag fill */
+  --cb-tag-fg:        #5C461E; /* default tag text */
+  --cb-tag-fg-strong: #7A4F12; /* emphasis tag text ("Building") */
+
+  /* ── Sector tints (soft, desaturated) ───────────────────── */
+  --cb-tint-climate:      #E8EFE3;
+  --cb-tint-fintech:      #EAE7DC;
+  --cb-tint-logistics:    #EBE3D6;
+  --cb-tint-health:       #E8E0DC;
+  --cb-tint-industrial:   #E3E1DC;
+  --cb-tint-construction: #ECE3CF;
+  --cb-tint-agtech:       #E5EBD6;
+  --cb-tint-food:         #F0E2D2;
+  --cb-tint-hr:           #E2E2EA;
+  --cb-tint-other:        #EBEBE5;
+  --cb-tint-fg:           #3D3A33; /* text on sector tints */
+
+  /* ── Avatar fallback tints ──────────────────────────────── */
+  --cb-avatar-bg:         #EEEAE2;
+  --cb-avatar-fg:         #5B5448;
+
+  /* ── Overlay ────────────────────────────────────────────── */
+  --cb-overlay:           rgba(26,26,24,0.35);
+
+  /* ── Semantic aliases (prefer these in component code) ──── */
+  --text-primary:    var(--cb-text);
+  --text-secondary:  var(--cb-muted);
+  --text-tertiary:   var(--cb-subtle);
+  --surface-card:    var(--cb-surface);
+  --surface-app:     var(--cb-bg);
+  --border-hairline: var(--cb-border);
+  --border-control:  var(--cb-border-strong);
+  --action-primary:  var(--cb-text);   /* primary buttons are near-black, not amber */
+  --action-accent:   var(--cb-accent); /* amber reserved for emphasis/required/scheduled */
+}

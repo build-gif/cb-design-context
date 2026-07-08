@@ -1,0 +1,24 @@
+<!-- @dsCard group="Type" viewport="700x210" subtitle="Body, labels, helper text" name="Body & Labels" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--cb-font-sans); background: var(--cb-surface); color: var(--cb-text); padding: 24px; font-feature-settings: var(--cb-font-features); }
+  .item { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--cb-border); }
+  .item:last-child { border-bottom: 0; }
+  .spec { font-family: var(--cb-font-mono); font-size: 10.5px; color: var(--cb-subtle); width: 132px; flex: 0 0 auto; }
+  .body { font-size: 13.5px; line-height: 1.55; }
+  .label { font-size: 12.5px; font-weight: 500; }
+  .microlabel { font-family: var(--cb-font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--cb-subtle); font-weight: 500; }
+  .helper { font-size: 11.5px; color: var(--cb-muted); }
+</style>
+</head>
+<body>
+  <div class="item"><span class="spec">13.5 / 400</span><span class="body">Body text — the default reading size for paragraphs and inputs.</span></div>
+  <div class="item"><span class="spec">12.5 / 500</span><span class="label">Field label</span></div>
+  <div class="item"><span class="spec">11 mono / .08em</span><span class="microlabel">Display name</span></div>
+  <div class="item"><span class="spec">11.5 / muted</span><span class="helper">Your public URL — doesn't need to match your name.</span></div>
+</body>
+</html>

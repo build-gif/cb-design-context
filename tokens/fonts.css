@@ -1,0 +1,5 @@
+/* Webfonts — Inter (text) + JetBrains Mono (handles, URLs, status chips).
+ * Loaded from Google Fonts; the @font-face rules in this closure are what
+ * ship to consumers. If you need fully offline use, swap these for
+ * self-hosted .woff2 files and write the @font-face rules here directly. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');

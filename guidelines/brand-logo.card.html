@@ -1,0 +1,42 @@
+<!-- @dsCard group="Brand" viewport="700x220" subtitle="Hand-drawn wordmark + minimal list mark" name="Logo & Mark" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--cb-font-sans); color: var(--cb-text); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .cell { padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 172px; box-sizing: border-box; }
+  .light { background: var(--cb-surface); border-right: 1px solid var(--cb-border); }
+  .canvas { background: var(--cb-canvas); }
+  img { width: 132px; height: 132px; }
+  .mark { display: flex; align-items: center; gap: 10px; }
+  .wordmark { font-size: 13.5px; font-weight: 500; letter-spacing: -0.012em; }
+  .sub { font-family: var(--cb-font-mono); font-size: 10.5px; color: var(--cb-subtle); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+  .cap { font-family: var(--cb-font-mono); font-size: 10.5px; color: var(--cb-subtle); text-transform: uppercase; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell light">
+      <img src="../assets/crew-logo-black.png" alt="Crew of Builders" />
+      <span class="cap">Primary wordmark</span>
+    </div>
+    <div class="cell canvas">
+      <div class="mark">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden>
+          <rect x="0.5" y="0.5" width="15" height="15" fill="none" stroke="#1A1A18" stroke-width="1" />
+          <line x1="3" y1="6" x2="13" y2="6" stroke="#1A1A18" stroke-width="1" />
+          <line x1="3" y1="10" x2="13" y2="10" stroke="#1A1A18" stroke-width="1" />
+        </svg>
+        <div>
+          <div class="wordmark">Crew of Builders</div>
+          <div class="sub">powered by WE</div>
+        </div>
+      </div>
+      <span class="cap">App lockup + list mark</span>
+    </div>
+  </div>
+</body>
+</html>
